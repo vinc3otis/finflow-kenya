@@ -1,0 +1,252 @@
+@tailwind base;
+
+.sensitive-blur {
+  filter: blur(8px);
+  opacity: 0.85;
+  user-select: none;
+}
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 41% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 41% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    /* Semantic finance colors */
+    --finance-positive: 160 84% 39%;
+    --finance-positive-foreground: 160 84% 92%;
+    --finance-positive-muted: 160 84% 15%;
+    --finance-warning: 38 92% 50%;
+    --finance-warning-foreground: 38 92% 92%;
+    --finance-warning-muted: 38 60% 14%;
+    --finance-danger: 0 72% 51%;
+    --finance-danger-foreground: 0 72% 92%;
+    --finance-danger-muted: 0 50% 14%;
+    --finance-info: 217 91% 60%;
+    --finance-info-foreground: 217 91% 92%;
+    --finance-info-muted: 217 60% 14%;
+
+    /* Chart colors */
+    --chart-1: 160 84% 39%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 0 72% 51%;
+    --chart-6: 190 80% 50%;
+
+    /* Gradients */
+    --gradient-card: linear-gradient(135deg, hsl(222 41% 11%), hsl(222 41% 8%));
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 39%), hsl(160 84% 30%));
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 39% / 0.15), hsl(217 91% 60% / 0.1));
+
+    /* Shadows */
+    --shadow-card: 0 4px 24px -4px hsl(222 47% 3% / 0.5);
+    --shadow-glow-green: 0 0 20px -4px hsl(160 84% 39% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 222 41% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 160 84% 39%;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 160 84% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 220 14% 93%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 160 84% 36%;
+
+    --finance-positive: 160 84% 36%;
+    --finance-positive-foreground: 160 84% 20%;
+    --finance-positive-muted: 160 40% 92%;
+    --finance-warning: 38 92% 50%;
+    --finance-warning-foreground: 38 92% 25%;
+    --finance-warning-muted: 38 60% 92%;
+    --finance-danger: 0 72% 51%;
+    --finance-danger-foreground: 0 72% 30%;
+    --finance-danger-muted: 0 50% 94%;
+    --finance-info: 217 91% 55%;
+    --finance-info-foreground: 217 91% 30%;
+    --finance-info-muted: 217 60% 93%;
+
+    --chart-1: 160 84% 36%;
+    --chart-2: 217 91% 55%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 280 65% 55%;
+    --chart-5: 0 72% 51%;
+    --chart-6: 190 80% 45%;
+
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(220 14% 97%));
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 36%), hsl(160 84% 28%));
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 36% / 0.1), hsl(217 91% 55% / 0.07));
+
+    --shadow-card: 0 4px 24px -4px hsl(220 14% 80% / 0.3);
+    --shadow-glow-green: 0 0 20px -4px hsl(160 84% 36% / 0.15);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 160 84% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 93%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 88%;
+    --sidebar-ring: 160 84% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .finance-card {
+    @apply rounded-xl border border-border bg-card p-5 shadow-lg transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .finance-card:hover {
+    @apply border-primary/20;
+    box-shadow: var(--shadow-card), var(--shadow-glow-green);
+  }
+
+  .kpi-value {
+    @apply text-2xl md:text-3xl font-bold tracking-tight font-mono;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+
+  .trend-up {
+    @apply text-[hsl(var(--finance-positive))];
+  }
+
+  .trend-down {
+    @apply text-[hsl(var(--finance-danger))];
+  }
+
+  .trend-neutral {
+    @apply text-[hsl(var(--finance-info))];
+  }
+
+  .badge-positive {
+    @apply bg-[hsl(var(--finance-positive-muted))] text-[hsl(var(--finance-positive-foreground))] px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-warning {
+    @apply bg-[hsl(var(--finance-warning-muted))] text-[hsl(var(--finance-warning-foreground))] px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-danger {
+    @apply bg-[hsl(var(--finance-danger-muted))] text-[hsl(var(--finance-danger-foreground))] px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-info {
+    @apply bg-[hsl(var(--finance-info-muted))] text-[hsl(var(--finance-info-foreground))] px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+}
+
+@layer utilities {
+  .animate-progress {
+    animation: progressFill 1.2s ease-out forwards;
+  }
+
+  @keyframes progressFill {
+    from { width: 0%; }
+  }
+
+  .animate-count-up {
+    animation: fadeSlideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
