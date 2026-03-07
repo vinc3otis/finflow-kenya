@@ -1,5 +1,4 @@
 import * as React from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Dialog,
   DialogContent,
@@ -7,13 +6,6 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerDescription,
-} from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 
 interface ResponsiveModalProps {
@@ -23,6 +15,7 @@ interface ResponsiveModalProps {
   description?: string;
   children: React.ReactNode;
   className?: string;
+  preventOutsideClose?: boolean;
 }
 
 const ResponsiveModal = ({
@@ -32,37 +25,30 @@ const ResponsiveModal = ({
   description,
   children,
   className,
+  preventOutsideClose = false,
 }: ResponsiveModalProps) => {
-  const isMobile = useIsMobile();
-
-  if (isMobile) {
-    return (
-      <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className={cn("max-h-[85vh]", className)}>
-          <DrawerHeader className="text-left">
-            <DrawerTitle>{title}</DrawerTitle>
-            {description && (
-              <DrawerDescription>{description}</DrawerDescription>
-            )}
-          </DrawerHeader>
-          <div className="overflow-y-auto px-4 pb-6">{children}</div>
-        </DrawerContent>
-      </Drawer>
-    );
-  }
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={cn("sm:max-w-lg max-h-[85vh] overflow-y-auto", className)}
+        className={cn(
+          // Mobile-first: avoid centered transform (causes keyboard jitter/fidget on phones)
+          "w-screen h-[100dvh] max-w-none rounded-none p-0 overflow-y-auto",
+          "left-0 top-0 translate-x-0 translate-y-0",
+          // Desktop fallback
+          "sm:w-[95vw] sm:max-w-lg sm:h-auto sm:max-h-[90dvh] sm:rounded-lg sm:p-6 sm:overflow-y-auto",
+          "sm:left-[50%] sm:top-[50%] sm:-translate-x-1/2 sm:-translate-y-1/2",
+          className
+        )}
+        onInteractOutside={preventOutsideClose ? (e) => e.preventDefault() : undefined}
+        onEscapeKeyDown={preventOutsideClose ? (e) => e.preventDefault() : undefined}
       >
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          {description && (
-            <DialogDescription>{description}</DialogDescription>
-          )}
-        </DialogHeader>
-        {children}
+        <div className="px-4 pt-4 pb-6">
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+            {description && <DialogDescription>{description}</DialogDescription>}
+          </DialogHeader>
+          <div className="mt-4">{children}</div>
+        </div>
       </DialogContent>
     </Dialog>
   );

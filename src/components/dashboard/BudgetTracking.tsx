@@ -80,9 +80,13 @@ const BudgetTracking = () => {
       </div>
 
       <div className="mt-4 pt-4 border-t border-border">
-        <p className="text-xs text-muted-foreground">
-          📊 Forecasted end-of-month: <span className="text-finance-warning font-medium">{formatMoney(138200)}</span> (8% over budget if trends continue)
-        </p>
+        {totalBudget > 0 ? (
+          <p className="text-xs text-muted-foreground">
+            📊 Forecasted end-of-month: <span className="text-finance-warning font-medium">{formatMoney(138200)}</span> (8% over budget if trends continue)
+          </p>
+        ) : (
+          <p className="text-xs text-muted-foreground">📊 Forecast available after budget data is added.</p>
+        )}
       </div>
     </div>
   );

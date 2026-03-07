@@ -260,3 +260,67 @@ export const netWorthData = {
 export const formatKES = (amount: number): string => {
   return `KES ${amount.toLocaleString()}`;
 };
+
+// Runtime data scoping for dev: only Brian test account sees seeded mock data.
+(() => {
+  try {
+    const raw = localStorage.getItem("fintracker-auth");
+    const parsed = raw ? JSON.parse(raw) : null;
+    const email = parsed?.state?.user?.email?.toLowerCase?.() || "";
+    const fullName = parsed?.state?.user?.fullName || "User";
+    const isBrian = email === "brian.kipchoge@example.com";
+
+    if (!isBrian) {
+      userProfile.name = fullName;
+      userProfile.avatar = (fullName || "U").split(" ").map((p: string) => p[0]).join("").slice(0, 2).toUpperCase() || "U";
+
+      const key = `fintracker-runtime-data-v1:${email || "anonymous"}`;
+      const runtimeRaw = localStorage.getItem(key);
+      const runtime = runtimeRaw ? JSON.parse(runtimeRaw) : { transactions: [], budgets: [], recurring: [], debts: [], goals: [] };
+
+      personalTransactions.splice(0, personalTransactions.length, ...(runtime.transactions || []));
+      budgetItems.splice(0, budgetItems.length, ...(runtime.budgets || []));
+      upcomingPayments.splice(0, upcomingPayments.length, ...(runtime.recurring || []));
+      debtItems.splice(0, debtItems.length, ...(runtime.debts || []));
+      savingsGoals.splice(0, savingsGoals.length, ...(runtime.goals || []));
+
+      const income = personalTransactions.filter((t: any) => t.type === "income").reduce((s: number, t: any) => s + Number(t.amount || 0), 0);
+      const expenses = personalTransactions.filter((t: any) => t.type === "expense").reduce((s: number, t: any) => s + Number(t.amount || 0), 0);
+      const balance = income - expenses;
+
+      Object.assign(kpiData, {
+        totalBalance: Math.max(balance, 0),
+        monthlyIncome: income,
+        monthlyExpenses: expenses,
+        savingsRate: income > 0 ? Math.max(0, Math.round(((income - expenses) / income) * 100)) : 0,
+        investmentContribution: 0,
+        budgetHealthScore: budgetItems.length ? 70 : 0,
+      });
+
+      cashflowData.splice(0, cashflowData.length, { month: "Now", income, expenses, net: income - expenses });
+
+      const byCat: Record<string, number> = {};
+      for (const t of personalTransactions.filter((t: any) => t.type === "expense")) {
+        byCat[t.category || "Other"] = (byCat[t.category || "Other"] || 0) + Number(t.amount || 0);
+      }
+      categoryBreakdown.splice(0, categoryBreakdown.length, ...Object.entries(byCat).map(([name, amount]) => ({ name, amount, color: "hsl(217, 91%, 60%)", percent: 0 })));
+
+      ratioCards.splice(0, ratioCards.length,
+        { label: "Expense-to-Income", value: income > 0 ? Math.round((expenses / income) * 100) : 0, status: "good", target: "< 70%" },
+        { label: "Savings-to-Income", value: income > 0 ? Math.max(0, Math.round(((income-expenses)/income)*100)) : 0, status: "good", target: "> 20%" },
+        { label: "Investment-to-Income", value: 0, status: "warning", target: "> 10%" },
+      );
+
+      salaryAllocation.splice(0, salaryAllocation.length, { month: "Now", expenses, savings: Math.max(income-expenses,0), investments: 0 });
+
+      aiInsights.splice(0, aiInsights.length);
+      smartAlerts.splice(0, smartAlerts.length);
+
+      Object.assign(netWorthData.assets, { savings: Math.max(balance, 0), investments: 0, mpesaFloat: 0, bankBalance: Math.max(balance, 0) });
+      netWorthData.liabilities.totalDebt = 0;
+      netWorthData.netWorth = Math.max(balance, 0);
+      netWorthData.previousNetWorth = 0;
+      Object.assign(debtSummary, { totalDebt: 0, totalMinPayments: 0, dti: 0, paymentsNext30Days: 0 });
+    }
+  } catch {}
+})();

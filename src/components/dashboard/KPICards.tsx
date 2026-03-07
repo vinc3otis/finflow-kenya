@@ -6,6 +6,7 @@ import { useSettingsStore } from "@/stores/useSettingsStore";
 
 const KPICards = () => {
   const formatMoney = useSettingsStore((s) => s.formatMoney);
+  const hasBaselineData = kpiData.totalBalance > 0 || kpiData.monthlyIncome > 0 || kpiData.monthlyExpenses > 0;
 
   const runwayMonths = kpiData.monthlyExpenses
     ? Math.round((kpiData.totalBalance / kpiData.monthlyExpenses) * 10) / 10
@@ -27,8 +28,8 @@ const KPICards = () => {
     {
       label: "Total Balance",
       value: formatMoney(kpiData.totalBalance),
-      trend: "+5.2%",
-      trendDir: "up" as const,
+      trend: hasBaselineData ? "+5.2%" : "--",
+      trendDir: hasBaselineData ? ("up" as const) : ("neutral" as const),
       icon: Wallet,
       color: "finance-positive",
       sensitive: true,
@@ -36,8 +37,8 @@ const KPICards = () => {
     {
       label: "Monthly Income",
       value: formatMoney(kpiData.monthlyIncome),
-      trend: "+2.8%",
-      trendDir: "up" as const,
+      trend: hasBaselineData ? "+2.8%" : "--",
+      trendDir: hasBaselineData ? ("up" as const) : ("neutral" as const),
       icon: ArrowUpRight,
       color: "finance-positive",
       sensitive: true,
@@ -45,16 +46,16 @@ const KPICards = () => {
     {
       label: "Monthly Expenses",
       value: formatMoney(kpiData.monthlyExpenses),
-      trend: "+7.1%",
-      trendDir: "up" as const,
+      trend: hasBaselineData ? "+7.1%" : "--",
+      trendDir: hasBaselineData ? ("up" as const) : ("neutral" as const),
       icon: ArrowDownRight,
       color: "finance-warning",
     },
     {
       label: "Savings Rate",
       value: `${kpiData.savingsRate}%`,
-      trend: "-1.4%",
-      trendDir: "down" as const,
+      trend: hasBaselineData ? "-1.4%" : "--",
+      trendDir: hasBaselineData ? ("down" as const) : ("neutral" as const),
       icon: PiggyBank,
       color: "finance-positive",
     },
@@ -71,8 +72,8 @@ const KPICards = () => {
     {
       label: "Net Worth",
       value: formatMoney(netWorthData.netWorth),
-      trend: `+${netWorthTrendPct}%`,
-      trendDir: "up" as const,
+      trend: hasBaselineData ? `+${netWorthTrendPct}%` : "--",
+      trendDir: hasBaselineData ? ("up" as const) : ("neutral" as const),
       icon: Landmark,
       color: "finance-positive",
     },

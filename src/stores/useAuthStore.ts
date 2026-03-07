@@ -36,7 +36,7 @@ export const useAuthStore = create<AuthState>()(
         }
         const name = email.split("@")[0].replace(/[._]/g, " ");
         set({
-          user: { id: crypto.randomUUID(), fullName: name, email },
+          user: { id: "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10), fullName: name, email },
           isAuthenticated: true,
           hasCompletedSetup: true,
           hasSeenWhatsappPopup: true,
@@ -46,7 +46,7 @@ export const useAuthStore = create<AuthState>()(
 
       loginWithGoogle: async () => {
         set({
-          user: { id: crypto.randomUUID(), fullName: "Google User", email: "user@gmail.com" },
+          user: { id: "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10), fullName: "Google User", email: "user@gmail.com" },
           isAuthenticated: true,
           hasCompletedSetup: true,
           hasSeenWhatsappPopup: true,
@@ -59,7 +59,7 @@ export const useAuthStore = create<AuthState>()(
           return { success: false, error: "All fields are required." };
         }
         set({
-          user: { id: crypto.randomUUID(), fullName, email },
+          user: { id: "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10), fullName, email },
           isAuthenticated: true,
           hasCompletedSetup: false,
           hasSeenWhatsappPopup: false,

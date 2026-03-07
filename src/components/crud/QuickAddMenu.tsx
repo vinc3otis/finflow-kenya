@@ -54,8 +54,44 @@ const QuickAddMenu = ({ variant }: QuickAddMenuProps) => {
   };
 
   const handleSave = (values: Record<string, any>) => {
-    // Mock save — in production, this would call an API
+    // Runtime local persistence for dev testing (non-Brian users)
+    try {
+      const authRaw = localStorage.getItem("fintracker-auth");
+      const auth = authRaw ? JSON.parse(authRaw) : null;
+      const email = auth?.state?.user?.email || "anonymous";
+      const key = `fintracker-runtime-data-v1:${email}`;
+      const raw = localStorage.getItem(key);
+      const data = raw ? JSON.parse(raw) : { transactions: [], budgets: [], recurring: [], debts: [], goals: [] };
+
+      const now = new Date().toISOString().slice(0, 10);
+      if (activeForm?.id === "income" || activeForm?.id === "expense") {
+        data.transactions.unshift({
+          id: `tx-${Date.now()}`,
+          type: activeForm.id === "income" ? "income" : "expense",
+          amount: Number(values.amount || 0),
+          date: values.date || now,
+          category: values.category || (activeForm.id === "income" ? "Income" : "Expense"),
+          account: values.account || "M-Pesa",
+          note: values.note || "",
+          vendor: values.vendor || "",
+        });
+      }
+      if (activeForm?.id === "budget") {
+        data.budgets.unshift({
+          category: values.category || "General",
+          budget: Number(values.budget || values.amount || 0),
+          spent: Number(values.spent || 0),
+          status: "on-track",
+        });
+      }
+
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch (e) {
+      console.error("[QuickAdd] runtime save failed", e);
+    }
+
     console.log(`[QuickAdd] Created ${activeForm?.entityName}:`, values);
+    window.location.reload();
   };
 
   if (variant === "fab") {

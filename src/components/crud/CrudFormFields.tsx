@@ -59,17 +59,26 @@ const CrudFormFields = ({ fields, values, onChange, errors }: CrudFormFieldsProp
               placeholder={field.placeholder}
               className="min-h-[44px]"
             />
+          ) : field.type === "number" ? (
+            <Input
+              id={field.name}
+              type="text"
+              value={values[field.name] ?? ""}
+              onChange={(e) => {
+                const v = e.target.value;
+                // allow empty, integers, and decimals while typing
+                if (/^\d*(\.\d*)?$/.test(v)) onChange(field.name, v);
+              }}
+              inputMode="decimal"
+              placeholder={field.placeholder}
+              className="min-h-[44px]"
+            />
           ) : (
             <Input
               id={field.name}
               type={field.type}
-              value={values[field.name] || ""}
-              onChange={(e) =>
-                onChange(
-                  field.name,
-                  field.type === "number" ? Number(e.target.value) : e.target.value
-                )
-              }
+              value={values[field.name] ?? ""}
+              onChange={(e) => onChange(field.name, e.target.value)}
               placeholder={field.placeholder}
               className="min-h-[44px]"
             />

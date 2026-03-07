@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import ResponsiveModal from "@/components/ui/ResponsiveModal";
 import CrudFormFields, { FieldConfig } from "./CrudFormFields";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,27 @@ const CrudFormModal = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
+  const draftKey = useMemo(() => `crud-draft:${title}:${isEdit ? "edit" : "create"}`, [title, isEdit]);
+
+  useEffect(() => {
+    if (!open) return;
+    try {
+      const raw = sessionStorage.getItem(draftKey);
+      if (raw) {
+        setValues(JSON.parse(raw));
+      } else {
+        setValues(initialValues);
+      }
+    } catch {}
+  }, [open, draftKey, initialValues]);
+
+  useEffect(() => {
+    if (!open) return;
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify(values));
+    } catch {}
+  }, [values, open, draftKey]);
+
   const handleChange = useCallback((name: string, value: any) => {
     setValues((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => {
@@ -52,6 +73,7 @@ const CrudFormModal = ({
   const handleSave = () => {
     if (!validate()) return;
     onSave(values);
+    try { sessionStorage.removeItem(draftKey); } catch {}
     onOpenChange(false);
     toast({
       title: isEdit ? "Updated successfully" : "Created successfully",
@@ -74,6 +96,7 @@ const CrudFormModal = ({
       open={open}
       onOpenChange={onOpenChange}
       title={isEdit ? `Edit ${title}` : `Add ${title}`}
+      preventOutsideClose
     >
       <CrudFormFields
         fields={fields}
@@ -83,6 +106,9 @@ const CrudFormModal = ({
       />
 
       <div className="flex flex-col gap-2 mt-6">
+        <Button variant="outline" onClick={() => onOpenChange(false)} className="min-h-[44px]">
+          Close
+        </Button>
         <Button onClick={handleSave} className="min-h-[44px]">
           {isEdit ? "Save Changes" : "Create"}
         </Button>
